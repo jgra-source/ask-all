@@ -33,7 +33,7 @@ def parse_proto(data, depth=0):
                 if s.isprintable() and len(s) > 0:
                     print('  '*depth + f'{tag}: "{s}"')
                     continue
-            except:
+            except UnicodeDecodeError:   # not text: fall through and parse the bytes as a nested message
                 pass
             print('  '*depth + f'{tag} (bytes, len={len(val)}):')
             parse_proto(val, depth+1)
