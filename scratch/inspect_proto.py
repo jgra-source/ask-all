@@ -2,7 +2,7 @@
 
 The script reads the antigravityUnifiedStateSync.userStatus value from the state.vscdb SQLite file.
 It base64-decodes the value, finds the inner base64 blob after userStatusSentinelKey, and prints the protobuf fields.
-Nested messages are indented. It is a scratch tool for manual inspection, and it decodes the wire format directly because no .proto schema is available.
+Nested messages are indented. It is a scratch tool for manual inspection, and it decodes the wire format directly.
 """
 
 import sqlite3
