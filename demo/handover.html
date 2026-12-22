@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Ask All — operational handover. Six pages, G Anastacio design system.
+  Ask All — operational handover. Seven pages (page 7 holds agent steps), G Anastacio design system.
 
   Written for the person who inherits this and has not met it before.
 
@@ -11,11 +11,11 @@
 
   ALSO TRUE AND STATED: three defects were found while building it and are on the proof
   page (connected apps left loaded; the Gemini CLI route refused by Google; the console
-  pop-up from Antigravity's self-updater). There is no automated test suite: the proof is
-  live runs, each saved as a folder in runs/. No paying client; one owner uses it.
+  pop-up from Antigravity's self-updater). The test suite uses a fake model, so the proof
+  about the real models is still the live runs, each saved as a folder in runs/. No paying client; one owner uses it.
 
   NUMBERS COME FROM THE SOURCE, counted 2026-09-28: 3 page tasks (PAGE_TASKS in
-  web/server.py), 2 of 4 models enabled (models.toml), 14 runs (7 structured), 2 follow-up
+  web/server.py), 2 of 4 models enabled (models.toml; on 23 Dec 2026: 2 of 5), 14 runs (7 structured), 2 follow-up
   threads with 4 turns, ~1,650 lines. Run ids on the proof page are runs/ folder names.
 
   Renders with (from ask-all/):
@@ -55,13 +55,14 @@ table.proof td:first-child { font-family: var(--mono); font-size: 8.5px; color: 
 table.proof td:last-child { font-family: var(--mono); text-align: right; width: 118px; white-space: nowrap; color: var(--tx-1); font-size: 8.5px; }
 </style>
 </head>
-<body>
+<!-- data-repo names the folder, not a full path: this repository is public. -->
+<body data-repo="the folder that holds ask_all.py">
 
 <!-- ============================ PAGE 1 — COVER ============================ -->
 <div class="doc-page">
   <div class="page-head">
     <div class="ph-l"><b>Ask All</b> — operational handover</div>
-    <div class="ph-r">v1.0 · 28 Sep 2026</div>
+    <div class="ph-r">v1.1 · 23 Dec 2026</div>
   </div>
 
   <div class="cover-body">
@@ -83,7 +84,7 @@ table.proof td:last-child { font-family: var(--mono); text-align: right; width: 
 
   <div class="page-foot">
     <div>Every run named in this document is a saved folder in runs/</div>
-    <div>Page 1 of 6</div>
+    <div>Page 1 of 7</div>
   </div>
 </div>
 
@@ -122,7 +123,7 @@ table.proof td:last-child { font-family: var(--mono); text-align: right; width: 
 
   <div class="page-foot">
     <div>Ask All · operational handover</div>
-    <div>Page 2 of 6</div>
+    <div>Page 2 of 7</div>
   </div>
 </div>
 
@@ -174,14 +175,14 @@ table.proof td:last-child { font-family: var(--mono); text-align: right; width: 
         The page server listens on this PC only. It refuses requests from other websites,
         form posts, disguised addresses, any task outside the three, and any file it does not
         know by name. It stores no keys: Claude uses the owner's subscription and Gemini a
-        Google sign-in.
+        Google sign-in. To show the plan and balance, it reads the Claude Code sign-in file and asks Anthropic; it keeps no copy of the token.
       </p>
     </div>
   </div>
 
   <div class="page-foot">
     <div>Ask All · operational handover</div>
-    <div>Page 3 of 6</div>
+    <div>Page 3 of 7</div>
   </div>
 </div>
 
@@ -223,7 +224,7 @@ table.proof td:last-child { font-family: var(--mono); text-align: right; width: 
 
   <div class="page-foot">
     <div>Ask All · operational handover</div>
-    <div>Page 4 of 6</div>
+    <div>Page 4 of 7</div>
   </div>
 </div>
 
@@ -254,6 +255,8 @@ table.proof td:last-child { font-family: var(--mono); text-align: right; width: 
         <tr><td>2 · GLANCE</td><td>The verdict board: one colour per model and whether they agree. Green go, amber careful, red stop.</td></tr>
         <tr><td>3 · SKIM</td><td>The bottom line, then the disagreements. That is where the decision is.</td></tr>
         <tr><td>4 · DIG</td><td>Sections side by side; long text opens with "Show more". Ask a follow-up in the box below.</td></tr>
+        <tr><td>SETTINGS</td><td>In the sidebar: each model's status and plan label, on or off, a test question, and the four profile files.</td></tr>
+        <tr><td>RESUME</td><td>On a job-fit result, the page can build a one-page resume from the owner's fact base.</td></tr>
       </table>
     </div>
 
@@ -271,7 +274,7 @@ table.proof td:last-child { font-family: var(--mono); text-align: right; width: 
 
   <div class="page-foot">
     <div>Ask All · operational handover</div>
-    <div>Page 5 of 6</div>
+    <div>Page 5 of 7</div>
   </div>
 </div>
 
@@ -298,7 +301,9 @@ table.proof td:last-child { font-family: var(--mono); text-align: right; width: 
       <span class="eyebrow">13 — Known gaps, stated</span>
       <h2>Not done yet</h2>
       <table class="k" style="margin-top:var(--s3)">
-        <tr><td>NO TEST SUITE</td><td>The proof is saved runs and repeatable probes, not unit tests.</td></tr>
+        <tr><td>REAL MODELS UNTESTED</td><td>The test suite uses a fake model. Claude and Gemini are proven only by saved runs and probes.</td></tr>
+        <tr><td>RESUME BUILDER</td><td>Its builder file is private and not in the public repository, so a copy from GitHub cannot make a resume.</td></tr>
+        <tr><td>CODEX</td><td>Support is written and switched off. It has not met a real Codex install.</td></tr>
         <tr><td>GEMINI'S FREE LIMIT</td><td>Not published by Google. A run that hits it shows FAILED with the reason.</td></tr>
         <tr><td>STYLE RULES</td><td>Claude reads the owner's global style rules; Gemini has none. Tone can differ for that reason.</td></tr>
         <tr><td>SAME-MOMENT ANSWERS</td><td>In a follow-up, each model sees the other's earlier answers, not its reply to the current question.</td></tr>
@@ -311,14 +316,51 @@ table.proof td:last-child { font-family: var(--mono); text-align: right; width: 
       <p style="margin-top:var(--s2)">
         Python standard library and one plain web page: no framework, nothing to install
         beyond the two AI command-line tools. No key or password is stored anywhere in the
-        tool. Two more models are listed as switched-off examples and have not been tested.
+        tool. Three more entries in the model list are switched off: a Claude route through
+        Antigravity (gone from that plan since 30 Nov 2026), Codex and a local Llama.
       </p>
     </div>
   </div>
 
   <div class="page-foot">
     <div>Ask All · operational handover</div>
-    <div>Page 6 of 6</div>
+    <div>Page 6 of 7</div>
+  </div>
+</div>
+
+<!-- ================== PAGE 7 — HEALTH CHECKS AND OFF SWITCH (AGENT STEPS) ====== -->
+<div class="doc-page">
+  <div class="page-head">
+    <div class="ph-l"><b>Ask All</b> — operational handover</div>
+    <div class="ph-r">06 — Health checks</div>
+  </div>
+
+  <div class="page-body">
+
+    <div class="sec">
+      <span class="eyebrow">15 — Is it healthy?</span>
+      <h2>Checks, one full test, one off switch</h2>
+      <div class="verdict" style="margin-top:var(--s3)">
+        <span class="badge warn">Warning</span>
+        <p>Run these on the PC that hosts Ask All. A run or a full check sends questions to the models and uses the owner's plan limits.</p>
+      </div>
+      <!-- Steps 1 to 4 were run on 23 Dec 2026 and the EXPECT lines were seen. Steps 5 and 6 were NOT run:
+           step 5 sends a question to each model (EXPECT from check_setup.py), step 6 removes shortcuts
+           (EXPECT from scripts/uninstall_windows.ps1). -->
+      <table class="k" style="margin-top:var(--s3)">
+        <tr data-step data-access="safe" data-in="any folder"><td>1 PAGE UP</td><td><span data-role="do">Ask the page server what it offers. Read-only.</span> <code data-role="run">curl.exe -s http://127.0.0.1:8770/api/options</code> <b>Expect:</b> <span data-role="expect">a JSON reply with "tasks": ["job-post", "job-fit", "code-review"] and "models": ["claude", "gemini"].</span> <b>If not:</b> <span data-role="ifnot">no reply means the server is not running: tell the owner to use the "Ask All" desktop icon.</span></td></tr>
+        <tr data-step data-access="safe" data-in="any folder"><td>2 OUTSIDERS</td><td><span data-role="do">Prove another website is refused.</span> <code data-role="run">curl.exe -s -H "Origin: http://evil.example" http://127.0.0.1:8770/api/options</code> <b>Expect:</b> <span data-role="expect">{"error": "forbidden"}</span> <b>If not:</b> <span data-role="ifnot">the page answers other websites: stop using it and tell the owner.</span></td></tr>
+        <tr data-step data-access="safe" data-in="the ask-all folder"><td>3 SETUP</td><td><span data-role="do">Check installs and the profile without asking any model.</span> <code data-role="run">python check_setup.py --no-ping</code> <b>Expect:</b> <span data-role="expect">no line starting [FAIL], and a last line "Ready."</span> <b>If not:</b> <span data-role="ifnot">the [FAIL] line says what to install or sign in to: report it to the owner.</span></td></tr>
+        <tr data-step data-access="safe" data-in="the ask-all folder"><td>4 TESTS</td><td><span data-role="do">Run the test suite. It uses a fake model.</span> <code data-role="run">python -m pytest -q -p no:cacheprovider</code> <b>Expect:</b> <span data-role="expect">a last line with "passed" and no "failed".</span> <b>If not:</b> <span data-role="ifnot">report the failing test name to the owner. One settings test failed once in Nov 2026 and passed alone: run it again before believing it.</span></td></tr>
+        <tr data-step data-access="ask" data-in="the ask-all folder"><td>5 FULL CHECK</td><td><span data-role="do">Send one tiny question to each model, to prove the sign-ins work.</span> <code data-role="run">python check_setup.py</code> <b>Expect:</b> <span data-role="expect">"installed, signed in, answered in" for each model, then "Ready."</span> <b>Undo:</b> <span data-role="undo">nothing to undo. If a model fails, its line gives the reason.</span></td></tr>
+        <tr data-step data-access="ask" data-in="the ask-all folder"><td>6 SWITCH OFF</td><td><span data-role="do">Remove the login starter and the desktop icon. A running server stays up until logoff.</span> <code data-role="run">powershell -ExecutionPolicy Bypass -File scripts\uninstall_windows.ps1</code> <b>Expect:</b> <span data-role="expect">a line starting "removed:" for each shortcut.</span> <b>Undo:</b> <span data-role="undo">powershell -ExecutionPolicy Bypass -File scripts\install_windows.ps1</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <div>Ask All · operational handover</div>
+    <div>Page 7 of 7</div>
   </div>
 </div>
 
