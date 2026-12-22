@@ -130,7 +130,7 @@ def extract_result(r):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", help="agy model id, see `agy models`")
-    ap.add_argument("--fallback", help="comma-separated fallback agy model id(s), e.g. claude-sonnet-4-6")
+    ap.add_argument("--fallback", help="comma-separated fallback agy model id(s), e.g. gemini-4-hydrogen-high")
     args = ap.parse_args()
 
     # Block: read the plain-text prompt and wrap it as agy's one-line JSON message
@@ -175,7 +175,8 @@ def main():
             return
 
         last_error = err or "unknown error"
-        if "quota" in last_error.lower() or is_fallback_eligible(last_error):
+        err_lower = last_error.lower()
+        if any(kw in err_lower for kw in ("quota", "resource_exhausted", "rate limit", "too many requests", "429", "limit reached")):
             try:
                 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
                 import credits
